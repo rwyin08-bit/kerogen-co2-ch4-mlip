@@ -1,0 +1,38 @@
+# 干酪根框架压实到 1.2 g/cm3 后的恒容 NVT 弛豫
+#   输入：kerogen_relaxed_1.2.data（scale_to_density.py 仿射缩放到 1.2 g/cm3，盒 [0,33.73]）
+#   输出：kerogen_relaxed_1.2_relaxed.data（刚性框架，供 lammps_to_raspa_cif.py 转 .cif）
+#   协议：能量最小化（消除仿射缩放引入的重叠/短键）→ 恒容 NVT 333 K 弛豫（固定盒=1.2 g/cm3）
+#   力场与原始 kerogen_relaxed 完全一致：Dreiding LJ + 谐波键/角，无电荷。
+
+units           real
+atom_style      molecular
+boundary        p p p
+
+pair_style      lj/cut 14.0
+bond_style      harmonic
+angle_style     harmonic
+pair_modify     tail yes
+special_bonds   lj 0.0 0.0 1.0
+
+read_data       kerogen_relaxed_1.2.data
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+# ---- 1) 能量最小化 ----
+thermo          200
+thermo_style    custom step temp pe press vol density lx
+min_style        cg
+minimize         1.0e-6 1.0e-8 10000 100000
+
+reset_timestep  0
+
+# ---- 2) 恒容 NVT 弛豫（盒固定 = 1.2 g/cm3）----
+velocity        all create 333.15 42 mom yes rot yes dist gaussian
+fix             fxn all nvt temp 333.15 333.15 100.0
+timestep        0.5
+run             100000                      # 50 ps
+
+# ---- 3) 输出 ----
+unfix           fxn
+write_data      kerogen_relaxed_1.2_relaxed.data

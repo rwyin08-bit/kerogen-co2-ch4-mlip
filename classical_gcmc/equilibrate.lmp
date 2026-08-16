@@ -1,0 +1,64 @@
+# ============================================================================
+# 干酪根无定形盒子平衡（阶段 0 经典 GCMC 基线的 Step 2）
+#   能量最小化 → 高温 NVT 混合 → NPT 压缩到目标密度 → 退火/常压弛豫
+#
+# 输入：../models/kerogen_box.data（由 build_kerogen_box.py 生成，含 pair/bond/angle coeffs）
+# 输出：kerogen_relaxed.data（平衡后的刚性框架，供 lammps_to_raspa_cif.py 转 .cif）
+#
+# 力场：Dreiding LJ（每元素）+ 谐波键/角，无电荷（CH4 非极性，方法验证足够；
+#       极性 CO2/H2O 阶段再补电荷或直接上 MLIP）。参数已在 data 文件里。
+#
+# units：real（kcal/mol, Angstrom, fs, K, atm）
+# ============================================================================
+
+units           real
+atom_style      molecular
+boundary        p p p
+
+# ---- 势：LJ 截断 + 谐波键/角（coeffs 已在 data 文件）----
+# 必须在 read_data 之前定义 pair/bond/angle style（data 文件内含相应 Coeffs 段）
+pair_style      lj/cut 14.0
+bond_style      harmonic
+angle_style     harmonic
+pair_modify     tail yes
+special_bonds   lj 0.0 0.0 1.0     # 键连原子对不再算 LJ（1-2 排除，1-3/1-4 不排除）
+
+read_data       ../models/kerogen_box.data
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+# ---- 1) 能量最小化（消除可能存在的初始重叠/过近接触）----
+thermo          500
+thermo_style    custom step temp pe etotal press vol density lx ly lz
+min_style        cg
+minimize         1.0e-6 1.0e-8 10000 100000
+
+reset_timestep  0
+
+# ---- 2) 高温 NVT 预平衡（加速单体间混合、打破初始网格痕迹）----
+velocity        all create 600.0 42 mom yes rot yes dist gaussian
+fix             fxt all nvt temp 600.0 600.0 100.0
+timestep        0.5
+run             50000                       # 25 ps
+
+# ---- 3) NPT 高压压缩到目标密度 ~1.2 g/cm3 ----
+#   8×II-C (27756.8 g/mol) → 目标体积 ~3.84e4 A^3 → box ≈ 33.7 A。
+#   高压驱动压缩（数值需按实际系统标定；若密度超/欠，调 P 或 run 时长）。
+unfix           fxt
+fix             fxp all npt temp 600.0 600.0 100.0 iso 50000.0 50000.0 1000.0
+run             300000                      # 150 ps
+
+# ---- 4) 退火到目标温度 + 常压弛豫（释放残余应力）----
+unfix           fxp
+fix             fxa all npt temp 333.15 333.15 100.0 iso 1.0 1.0 1000.0
+run             200000                      # 100 ps
+
+# ---- 5) 输出平衡构型（刚性框架）----
+unfix           fxa
+reset_timestep  0
+write_data      kerogen_relaxed.data
+write_dump      all custom kerogen_relaxed.dump id mol type x y z
+
+print           "=== equilibration done: kerogen_relaxed.data / .dump ==="
+print           "=== 检查最终密度应 ≈ 1.2 g/cm3（thermo 输出 density 列）==="

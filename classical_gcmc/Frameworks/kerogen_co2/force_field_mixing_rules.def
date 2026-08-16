@@ -1,0 +1,16 @@
+# general rule for shifted vs truncated
+shifted
+# general rule tailcorrections
+no
+# number of defined interactions
+7
+# type interaction, parameters.    IMPORTANT: define shortest matches first
+H_ker          lennard-jones    7.65      2.846        // Dreiding H_
+C_ker          lennard-jones    47.86     3.473        // Dreiding C_3
+O_ker          lennard-jones    48.16     3.033        // Dreiding O_3
+N_ker          lennard-jones    38.95     3.261        // Dreiding N_2
+S_ker          lennard-jones    173.1     3.590        // Dreiding S_3
+C_co2          lennard-jones    27.0      2.80         // TraPPE CO2 C (Potoff & Siepmann 2001)
+O_co2          lennard-jones    79.0      3.05         // TraPPE CO2 O (Potoff & Siepmann 2001)
+# general mixing rule for Lennard-Jones
+Lorentz-Berthelot

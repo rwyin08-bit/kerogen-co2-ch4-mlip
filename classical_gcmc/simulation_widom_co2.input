@@ -1,0 +1,35 @@
+# RASPA Widom 插入 —— CO2 零覆盖亨利常数 + 等量吸附热（经典带电基线）
+# 与 simulation_co2.input 同力场（TraPPE CO2 + Gasteiger 干酪根，Ewald），
+# 但只做 Widom 插入（WidomProbability=1.0，不保留分子），得：
+#   - Henry coefficient [mol/kg/Pa]
+#   - Energy <U_gh>_1-<U_h>_0 from Widom [K / kJ/mol] = 零覆盖平均吸附能 <ΔU>
+#     → Q_st^0 = -<ΔU> + RT（刚性 CO2 无分子内能，<U_g>=0）。
+
+SimulationType                MonteCarlo
+NumberOfCycles                20000
+NumberOfInitializationCycles  100
+PrintEvery                    5000
+RestartFile                   no
+
+Forcefield                    Local
+ChargeMethod                  Ewald
+CutOffVDW                     12.8
+CutOffCoulomb                 12.8
+UseChargesFromCIFFile         yes
+NumberOfTrialPositionsWidom   20
+NumberOfTrialPositionsForTheFirstBeadWidom   100
+
+Framework 0
+FrameworkName                 kerogen
+UnitCells                     1 1 1
+ExternalTemperature 333.0
+ExternalPressure 100000.0
+
+Component 0 MoleculeName              co2
+            MoleculeDefinition        Local
+            TranslationProbability    0.0
+            RotationProbability       0.0
+            ReinsertionProbability    0.0
+            SwapProbability           0.0
+            WidomProbability          1.0
+            CreateNumberOfMolecules   0

@@ -1,0 +1,40 @@
+# RASPA 二元 GCMC —— CO2/CH4 等摩尔竞争吸附（经典力场·带电框架基线，阶段 2）
+# 框架 = 带电干酪根（Gasteiger 电荷）；CO2 = TraPPE 3 位点带电；CH4 = TraPPE 联合原子（无电荷）。
+# MolFraction 0.5/0.5 = 体相等摩尔；ExternalPressure 30000000.0 总压，理想气体下分压 = 0.5*P。
+# 选择性 S = (q_CO2/q_CH4) / (y_CO2/y_CH4)，y=0.5 时 S = q_CO2/q_CH4。
+
+SimulationType                MonteCarlo
+NumberOfCycles                20000
+NumberOfInitializationCycles  5000
+PrintEvery                    5000
+RestartFile                   no
+
+Forcefield                    Local
+ChargeMethod                  Ewald
+CutOffVDW                     12.8
+CutOffCoulomb                 12.8
+UseChargesFromCIFFile         yes
+
+Framework 0
+FrameworkName                 kerogen
+UnitCells                     1 1 1
+ExternalTemperature 333.15
+ExternalPressure 30000000.0
+
+Component 0 MoleculeName              co2
+            MoleculeDefinition        Local
+            MolFraction               0.5
+            TranslationProbability    0.5
+            RotationProbability       0.5
+            ReinsertionProbability    0.5
+            SwapProbability           1.0
+            CreateNumberOfMolecules   0
+
+Component 1 MoleculeName              methane
+            MoleculeDefinition        Local
+            MolFraction               0.5
+            TranslationProbability    0.5
+            RotationProbability       0.5
+            ReinsertionProbability    0.5
+            SwapProbability           1.0
+            CreateNumberOfMolecules   0

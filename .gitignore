@@ -1,0 +1,30 @@
+# Manuscript (submitted separately to the journal; not part of the data/code archive)
+manuscript/
+
+# Internal planning documents (Chinese, not for public distribution)
+研究方案_Q1论文执行计划.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# RASPA2 regenerable run output (Movies, VTK, Output, Restart)
+classical_gcmc/Movies/
+classical_gcmc/Output/
+classical_gcmc/Restart/
+classical_gcmc/VTK/
+classical_gcmc/widom_run/
+
+# Logs and intermediates (regenerable)
+*.log
+*.lammps
+*.dump
+
+# Generated PDFs and archives
+*.pdf
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db

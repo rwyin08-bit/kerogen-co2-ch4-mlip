@@ -1,0 +1,36 @@
+source,gas,T_C,P_MPa,loading_mmol_g,isosteric_heat_kJ_mol,notes
+# =============================================================================
+# CO2 在分离干酪根上的吸附等温线（60 C = 333 K）——多组分对比的实验参照（阶段 1 用）
+#
+# ⚠⚠⚠ 本表为【占位数据】——所有数据行都是"待数字化替换"的假设值，不是文献真实数字！
+#     正式论文前必须用下面的源文献 Figure/Table 数字化数据替换（与 CH4 表同理）。
+#
+# 更正：Li et al. 2018 (IJCG 189, 83-93) 是【纯 CH4 论文】（标题即 methane adsorption），
+#       不含 CO2 数据——早期备注"Li 2018 同文有 CO2"有误，已更正。
+#
+# 正确的 CO2 实验源（待数字化）：
+#   - "Absolute adsorption of light hydrocarbons and carbon dioxide in shale rock
+#      and isolated kerogen" (Fuel, 2018, DOI 10.1016/j.fuel.2018.08.023)：
+#      Vaca Muerta 干酪根，CO2/CH4/C2H6，60–120 C，≤150 bar。关键事实：
+#      · 分离干酪根超额吸附比页岩高 10–15 倍；
+#      · 60 C 高压下 CO2/C2H6 超额吸附随压力上升而显著下降（超临界密度效应），
+#        甚至转负（Gasparik et al. 在 Posidonia 页岩同样报道过 CO2 负超额吸附）。
+#   - CO2/CH4 选择性 2–10（页岩 60 C 低中压区间，文献共识）。
+#
+# 占位假设（n0 与 PL 均无真实锚点，仅用物理量级估，跑通脚本用）：
+#   q_abs(P) = n0 * P / (P + PL),  占位 n0 = 0.90 mmol/g,  PL = 1.5 MPa
+#   - n0≈0.90 = CH4 的 0.428 的 ~2.1 倍，落在 CO2 对干酪根 2–3 倍的文献区间内；
+#   - PL≈1.5 < CH4 的 4.0（CO2 四极矩对极性/芳环位点亲和力更强，低压段更陡）。
+#   - CO2 等量吸附热参考：干酪根 ~25–30 kJ/mol（高于 CH4 的 ~19–20）。
+#
+# 口径：与 CH4 表一致为【绝对吸附】(absolute)，RASPA/模拟输出同口径；
+#       超临界 CO2 (Tc=304 K) 在 60 C 高压下绝对/超额分叉更早（见 README）。
+# =============================================================================
+placeholder_VacaMuerta_kerogen,CO2,60,0.1,0.0563,,占位(待数字化, n0=0.90 PL=1.5)
+placeholder_VacaMuerta_kerogen,CO2,60,1,0.3600,,占位(待数字化)
+placeholder_VacaMuerta_kerogen,CO2,60,2,0.5143,,占位(待数字化)
+placeholder_VacaMuerta_kerogen,CO2,60,5,0.6923,,占位(待数字化)
+placeholder_VacaMuerta_kerogen,CO2,60,10,0.7826,,占位(待数字化)
+placeholder_VacaMuerta_kerogen,CO2,60,15,0.8182,,占位(待数字化)
+placeholder_VacaMuerta_kerogen,CO2,60,20,0.8372,,占位(待数字化)
+placeholder_VacaMuerta_kerogen,CO2,60,30,0.8571,,占位(待数字化)

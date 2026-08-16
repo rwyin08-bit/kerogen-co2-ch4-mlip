@@ -1,0 +1,48 @@
+{
+  "_comment": "DP-GEN v1 主动学习参数模板 —— 干酪根 CHON(S) 势的并发学习闭环。",
+  "type_map": ["H", "C", "O", "N", "S"],
+  "mass_map": [1.008, 12.011, 15.999, 14.007, 32.06],
+  "init_data_prefix": "init",
+  "init_data_sys": ["../data/init/kerogen_fragments", "../data/init/gas_adsorbates"],
+  "init_batch_size": [16, 16],
+  "sys_format": "vasp/poscar",
+
+  "_explore_note": "LAMMPS 高温 MD 采样，覆盖吸附/解吸/官能团/多分子 CO2 构型。numb_model=4 做 query-by-committee 不确定性。",
+  "model_devi_dt": {
+    "model_devi_f_trust_lo": 0.05,
+    "model_devi_f_trust_hi": 0.25,
+    "model_devi_e_trust_lo": 1.0,
+    "model_devi_e_trust_hi": 2.0
+  },
+  "numb_models": 4,
+  "default_training_param": {
+    "model": {
+      "descriptor": {
+        "type": "se_e2_a",
+        "sel": [160, 160, 160, 160, 160],
+        "rcut": 6.0,
+        "rcut_smth": 0.5,
+        "neuron": [25, 50, 100],
+        "axis_neuron": 16,
+        "seed": 1
+      },
+      "fitting_net": { "neuron": [240, 240, 240], "resnet_dt": true, "seed": 1 }
+    },
+    "learning_rate": { "type": "exp", "start_lr": 0.001, "decay_steps": 5000, "decay_rate": 0.95 },
+    "loss": {
+      "start_pref_e": 0.02, "limit_pref_e": 1.0,
+      "start_pref_f": 1000, "limit_pref_f": 1.0,
+      "start_pref_v": 0.0, "limit_pref_v": 0.0
+    },
+    "training": { "numb_steps": 400000, "disp_file": "lcurve.out", "disp_freq": 1000, "save_freq": 10000 }
+  },
+
+  "DFT_details": {
+    "_fp_note": "VASP 标注：ωB97X-D/def2-TZVP 等价设置（或用 CP2K）。色散必须显式，这是吸附体系的生命线。",
+    "functional": "wB97X-D3",
+    "encut": 500,
+    "ediff": 1e-6,
+    "kspacing": 0.16,
+    "gamma_only": false
+  }
+}
