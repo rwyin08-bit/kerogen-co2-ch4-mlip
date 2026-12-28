@@ -187,7 +187,7 @@ def fig():
     fig.legend(handles, labels, loc="lower center", ncol=5, frameon=False,
                fontsize=9, markerscale=0.7, handletextpad=0.15,
                columnspacing=0.8, bbox_to_anchor=(0.5, 0.0))
-    fig.subplots_adjust(bottom=0.09, top=0.98, wspace=0.06)
+    fig.subplots_adjust(bottom=0.16, top=0.98, wspace=0.06)
     out = ROOT + "analysis/fig1_kerogen_structure.png"
     fig.savefig(out, dpi=300, bbox_inches="tight")
     plt.close(fig)

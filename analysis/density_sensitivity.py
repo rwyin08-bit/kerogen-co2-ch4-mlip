@@ -115,7 +115,7 @@ def main():
 
     ax.set_xlabel("kerogen bulk density (g/cm³)")
     ax.set_ylabel("CH₄ capacity (mmol/g)")
-    ax.legend(fontsize=8, frameon=False, loc="center left")
+    ax.legend(fontsize=8, frameon=False, loc="upper right")
     ax.set_xlim(1.0, 1.35)
     ax.set_ylim(bottom=0)
     ax.grid(alpha=0.25, lw=0.5)
