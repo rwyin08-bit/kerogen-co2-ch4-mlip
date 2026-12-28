@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-投稿级结构图 Fig.4：II-C 干酪根单体 + 8 单体无定形框架。
+投稿级结构图 Fig.1：II-C 干酪根单体 + 8 单体无定形框架。
 
   (a) 单个 II-C 单体（481 原子，C242H219N5O13S2）球棍模型，按元素着色，
       O/N/S 杂原子放大标注（展示决定 CO2 吸附的官能团化学）。
@@ -141,7 +141,7 @@ def fig():
     bonds_m = derive_bonds(elems_m, coords_m)
     c = coords_m - coords_m.mean(axis=0)
 
-    fig = plt.figure(figsize=(9.6, 4.6))
+    fig = plt.figure(figsize=(9.6, 4.9))
     ax1 = fig.add_subplot(1, 2, 1, projection="3d")
 
     draw_bonds(ax1, c, bonds_m, elems_m, lw=0.7)
@@ -153,9 +153,7 @@ def fig():
                     s=size, c=ELEM_COLOR[el], edgecolor="k",
                     linewidth=0.3, depthshade=False, label=el, zorder=3)
 
-    ax1.set_title("II-C monomer (C$_{242}$H$_{219}$N$_5$O$_{13}$S$_2$)", loc="center", fontsize=9)
-    ax1.legend(loc="upper left", fontsize=8, frameon=False, ncol=5,
-               markerscale=0.6, handletextpad=0.1, columnspacing=0.6)
+    # 元素图例移到图外底部（图内图例会压在单体顶部原子上）
     panel_label(ax1, "a")
     _set_3d(ax1)
 
@@ -181,13 +179,16 @@ def fig():
             ax2.plot([a, a], [0, L], [b, b], color="k", lw=0.5, alpha=0.35)
             ax2.plot([0, L], [a, a], [b, b], color="k", lw=0.5, alpha=0.35)
 
-    ax2.set_title("8-monomer framework (3848 atoms, 33.74 Å, 1.2 g/cm$^3$)",
-                  loc="center", fontsize=9)
     panel_label(ax2, "b")
     _set_3d(ax2)
 
-    fig.tight_layout()
-    out = ROOT + "analysis/fig4_kerogen_structure.png"
+    # 底部共享元素图例（图外，避免与两面板结构重叠）
+    handles, labels = ax1.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=5, frameon=False,
+               fontsize=9, markerscale=0.7, handletextpad=0.15,
+               columnspacing=0.8, bbox_to_anchor=(0.5, 0.0))
+    fig.subplots_adjust(bottom=0.09, top=0.98, wspace=0.06)
+    out = ROOT + "analysis/fig1_kerogen_structure.png"
     fig.savefig(out, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"[OK] {out}")

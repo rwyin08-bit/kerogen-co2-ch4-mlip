@@ -1,0 +1,127 @@
+Cell info:
+========================================================================
+number-of-unit-cells: 1 1 1
+unit-cell-vector-a:    34.732971000000     0.000000000000     0.000000000000
+unit-cell-vector-b:     0.000000000000    34.732971000000     0.000000000000
+unit-cell-vector-c:     0.000000000000     0.000000000000    34.732971000000
+
+cell-vector-a:    34.732971000000     0.000000000000     0.000000000000
+cell-vector-b:     0.000000000000    34.732971000000     0.000000000000
+cell-vector-c:     0.000000000000     0.000000000000    34.732971000000
+
+cell-lengths:    34.732971000000    34.732971000000    34.732971000000
+cell-angles:    90.000000000000    90.000000000000    90.000000000000
+
+
+Maximum changes for MC-moves:
+========================================================================
+Maximum-volume-change: 0.000500
+Maximum-Gibbs-volume-change: 0.001563
+Maximum-box-shape-change: 0.100000 0.100000 0.100000, 0.100000 0.100000 0.100000, 0.100000 0.100000 0.100000
+
+
+Acceptance targets for MC-moves:
+========================================================================
+Target-volume-change: 0.500000
+Target-box-shape-change: 0.500000
+Target-Gibbs-volume-change: 0.500000
+
+
+Components: 1 (Adsorbates 13, Cations 0)
+========================================================================
+Component 0 (methane)
+	Fractional-molecule-id component 0: -1
+	Lambda-factors component 0:  0.000000
+	Number-of-biasing-factors component 0: 21
+	Biasing-factors component 0:  0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+	Maximum-CF-Lambda-change component 0: 0.500000
+	Maximum-CBCF-Lambda-change component 0: 0.500000
+
+	Maximum-translation-change component 0: 0.777309,0.865276,0.857616
+	Maximum-translation-in-plane-change component 0: 0.000000,0.000000,0.000000
+	Maximum-rotation-change component 0: 1.656699 1.656699 1.656699
+
+Reactions: 0
+
+Component: 0     Adsorbate    13 molecules of methane
+------------------------------------------------------------------------
+Adsorbate-atom-position: 0 0    18.414335370110    16.761235050974     2.623287714772
+Adsorbate-atom-position: 1 0    28.069428754397     4.979705130825    13.872528404546
+Adsorbate-atom-position: 2 0     0.798505920204    21.052976217899     4.427597251099
+Adsorbate-atom-position: 3 0     2.234297036386     2.442713663459    19.811488706995
+Adsorbate-atom-position: 4 0     0.290824026775     6.573775864279     1.244326002859
+Adsorbate-atom-position: 5 0     5.849469090774     1.075015688738    21.091166195377
+Adsorbate-atom-position: 6 0     9.222811780525     5.628647736265    27.476269078759
+Adsorbate-atom-position: 7 0    34.044122947169     2.720719550134    24.244879631363
+Adsorbate-atom-position: 8 0     7.662694425531     7.262935431134    32.289355525694
+Adsorbate-atom-position: 9 0     1.813939809049     6.016293477312    22.741374865077
+Adsorbate-atom-position: 10 0    25.384355139056    20.302458354917    23.004637020115
+Adsorbate-atom-position: 11 0    33.219870633977    31.982803981283    12.546174207140
+Adsorbate-atom-position: 12 0    24.862936346163    30.033639343124     7.996392030769
+Adsorbate-atom-velocity: 0 0    -3.598452040271    -2.444089542537     3.891378867602
+Adsorbate-atom-velocity: 1 0    -8.832778004636    -2.964081174049     1.314720259585
+Adsorbate-atom-velocity: 2 0    -2.037639770974    -1.193265768812    -4.807596155708
+Adsorbate-atom-velocity: 3 0     2.938217310216     2.019174853019   -10.232893854801
+Adsorbate-atom-velocity: 4 0     0.386754821439    -5.240518563289     2.781249720443
+Adsorbate-atom-velocity: 5 0    -4.754679607495    -0.373930833097    -3.803881015355
+Adsorbate-atom-velocity: 6 0     1.123983820726     1.736476886128     1.777614301207
+Adsorbate-atom-velocity: 7 0     4.334271165844     0.272676002721    -2.990190873905
+Adsorbate-atom-velocity: 8 0    -5.649278913113     4.758447015233    -0.781594615889
+Adsorbate-atom-velocity: 9 0     9.517504700786     7.131887655128     1.557179008320
+Adsorbate-atom-velocity: 10 0    -3.340006732838     9.931817302606    -4.872885203639
+Adsorbate-atom-velocity: 11 0    -3.588778459660    -0.543269031028     2.181837791295
+Adsorbate-atom-velocity: 12 0     2.102691688638    -1.215630931448     1.795531734491
+Adsorbate-atom-force:    0 0  -482.123988906604 -1009.079478534396     8.875058331028
+Adsorbate-atom-force:    1 0   -18.128767464300  -280.302645522715  -186.312427420083
+Adsorbate-atom-force:    2 0  1164.686312311421  -952.542764432750  -800.878316851832
+Adsorbate-atom-force:    3 0   414.740645410129    26.431565080939    32.004196707840
+Adsorbate-atom-force:    4 0 -1138.060796537564   143.732897712858  2178.300949371400
+Adsorbate-atom-force:    5 0  -740.648327531062   224.458248231016   327.295826250983
+Adsorbate-atom-force:    6 0   291.775360596384   533.076818226731  -478.686597716591
+Adsorbate-atom-force:    7 0   156.710043739771   -27.165360515821   204.096306275960
+Adsorbate-atom-force:    8 0  -819.706853231812   391.695045089524   -91.603863654658
+Adsorbate-atom-force:    9 0  1518.383978058398 -1927.524004122847   508.385674910722
+Adsorbate-atom-force:    10 0  -141.371886504858    -9.769339795471  -490.179686456814
+Adsorbate-atom-force:    11 0  2163.760688206669 -1888.735193433684   819.149912349659
+Adsorbate-atom-force:    12 0    95.109540634409   140.315399250566   -35.365924002063
+Adsorbate-atom-charge:   0 0     0.000000000000
+Adsorbate-atom-charge:   1 0     0.000000000000
+Adsorbate-atom-charge:   2 0     0.000000000000
+Adsorbate-atom-charge:   3 0     0.000000000000
+Adsorbate-atom-charge:   4 0     0.000000000000
+Adsorbate-atom-charge:   5 0     0.000000000000
+Adsorbate-atom-charge:   6 0     0.000000000000
+Adsorbate-atom-charge:   7 0     0.000000000000
+Adsorbate-atom-charge:   8 0     0.000000000000
+Adsorbate-atom-charge:   9 0     0.000000000000
+Adsorbate-atom-charge:   10 0     0.000000000000
+Adsorbate-atom-charge:   11 0     0.000000000000
+Adsorbate-atom-charge:   12 0     0.000000000000
+Adsorbate-atom-scaling:  0 0     1.000000000000
+Adsorbate-atom-scaling:  1 0     1.000000000000
+Adsorbate-atom-scaling:  2 0     1.000000000000
+Adsorbate-atom-scaling:  3 0     1.000000000000
+Adsorbate-atom-scaling:  4 0     1.000000000000
+Adsorbate-atom-scaling:  5 0     1.000000000000
+Adsorbate-atom-scaling:  6 0     1.000000000000
+Adsorbate-atom-scaling:  7 0     1.000000000000
+Adsorbate-atom-scaling:  8 0     1.000000000000
+Adsorbate-atom-scaling:  9 0     1.000000000000
+Adsorbate-atom-scaling:  10 0     1.000000000000
+Adsorbate-atom-scaling:  11 0     1.000000000000
+Adsorbate-atom-scaling:  12 0     1.000000000000
+Adsorbate-atom-fixed:    0 0       0 0 0
+Adsorbate-atom-fixed:    1 0       0 0 0
+Adsorbate-atom-fixed:    2 0       0 0 0
+Adsorbate-atom-fixed:    3 0       0 0 0
+Adsorbate-atom-fixed:    4 0       0 0 0
+Adsorbate-atom-fixed:    5 0       0 0 0
+Adsorbate-atom-fixed:    6 0       0 0 0
+Adsorbate-atom-fixed:    7 0       0 0 0
+Adsorbate-atom-fixed:    8 0       0 0 0
+Adsorbate-atom-fixed:    9 0       0 0 0
+Adsorbate-atom-fixed:    10 0       0 0 0
+Adsorbate-atom-fixed:    11 0       0 0 0
+Adsorbate-atom-fixed:    12 0       0 0 0
+
+

@@ -74,6 +74,8 @@ def main():
     ap.add_argument("--offset", type=float, default=3.0, help="起始位置距杂原子 A")
     ap.add_argument("--ntry", type=int, default=20, help="每位点尝试的随机方向数（找无重叠方向）")
     ap.add_argument("--max-sites", type=int, default=0, help="只跑前 N 个杂原子（0=全部，供冒烟测试）")
+    ap.add_argument("--only", default="", help="只跑指定 1-based 位点编号（逗号分隔，如 5,13,15,17,18）")
+    ap.add_argument("--rigid", action="store_true", help="刚性气体弛豫（FixBondLengths，用于周期/密排对照）")
     ap.add_argument("--out", default="results/hetero_ch4_co2_sites.csv")
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
@@ -123,8 +125,12 @@ def main():
         w.writerow(["site", "element", "dU_CH4_kJ_mol", "dU_CO2_kJ_mol", "ddu_kJ_mol"])
         f.flush()
 
+    only = {int(x) for x in args.only.split(",") if x.strip()} if args.only else None
+
     rows = []
     for k, j in enumerate(hetero_idx):
+        if only is not None and (k + 1) not in only:
+            continue
         el = symbols[j]
         # 每位点同 seed → CH4 与 CO2 用同一起始中心（可一一对比）
         site_rng = np.random.default_rng(1000 + k)
@@ -152,9 +158,10 @@ def main():
             continue
 
         dU = {}
+        relax = relax_one_rigid if args.rigid else relax_one
         for g, (aa, sym) in GASES.items():
-            dU[g] = relax_one(host_pos, cell, n_host, symbols, aa, sym, center,
-                              site_rng, calc, E_host, E_gas[g], args.fmax, args.steps)
+            dU[g] = relax(host_pos, cell, n_host, symbols, aa, sym, center,
+                          site_rng, calc, E_host, E_gas[g], args.fmax, args.steps)
         if dU["ch4"] is None or dU["co2"] is None:
             print(f"  {k+1:2d} {el}: 弛豫失败，跳过", flush=True)
             continue
@@ -214,6 +221,46 @@ def relax_one(host_pos, cell, n_host, symbols, gas_aa, gas_sym, center, rng, cal
         full = Atoms(symbols=symbols + list(gas_sym),
                      positions=np.vstack([host_pos, gas_pos]), cell=cell, pbc=True)
         full.set_constraint(FixAtoms(indices=list(range(n_host))))
+        full.calc = calc
+        opt = BFGS(full)
+        try:
+            opt.run(fmax=fmax, steps=steps)
+        except Exception:
+            continue
+        dU_eV = full.get_potential_energy() - E_host - E_gas
+        return dU_eV * 96.485
+    return None
+
+
+def relax_one_rigid(host_pos, cell, n_host, symbols, gas_aa, gas_sym, center, rng, calc,
+                    E_host, E_gas, fmax, steps, nrot=8):
+    """在 center 处弛豫单个**刚性**气体，返回 ΔU(kJ/mol)；失败返回 None。
+
+    与 relax_one 的唯一区别：除冻结宿主外，额外对气体所有原子对施加 FixBondLengths（刚体），
+    防止密排/挤压环境下自由气体（尤其 CH4 的 H）坍缩进宿主触发 MACE 短程伪深阱。
+    与论文 §4.2(vii) 的「刚性吸附质」口径一致。
+    """
+    from ase import Atoms
+    from ase.optimize import BFGS
+    from ase.constraints import FixAtoms, FixBondLengths
+
+    ng = len(gas_sym)
+    pairs = [(i, j) for i in range(ng) for j in range(i + 1, ng)]
+    for _ in range(nrot):
+        R = random_rotation_matrix(rng)
+        gas_pos = gas_aa @ R.T + center
+        d = gas_pos[:, None, :] - host_pos[None, :, :]
+        d -= cell * np.round(d / cell)
+        r2 = np.einsum("ijk,ijk->ij", d, d)
+        if r2.min() < 2.0 ** 2:
+            continue
+        full = Atoms(symbols=symbols + list(gas_sym),
+                     positions=np.vstack([host_pos, gas_pos]), cell=cell, pbc=True)
+        cons = [FixAtoms(indices=list(range(n_host)))]
+        # tolerance 放松到 1e-6：MACE float32 力有 ~1e-7 数值噪声，默认 1e-13 会让
+        # FixBondLengths 的投影迭代永不收敛（RuntimeError: Did not converge）。
+        cons += [FixBondLengths([(n_host + i, n_host + j) for i, j in pairs], tolerance=1e-6)]
+        full.set_constraint(cons)
         full.calc = calc
         opt = BFGS(full)
         try:

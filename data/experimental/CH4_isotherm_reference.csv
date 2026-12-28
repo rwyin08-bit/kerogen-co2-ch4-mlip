@@ -3,29 +3,33 @@ source,gas,T_C,P_MPa,loading_mmol_g,isosteric_heat_kJ_mol,notes
 # CH4 在分离干酪根上的吸附等温线（60 C = 333 K）——三方对比的实验参照
 #
 # 主数据：Li et al. 2018, Int. J. Coal Geology 189, 83-93 (DOI 10.1016/j.coal.2018.02.020)
-#   四川盆地分离干酪根，60 C，最高 60 MPa。SCN009 干酪根 Langmuir 拟合：
-#   最大绝对吸附 n0 = 0.428 mmol/g（文献报道 SCN013=0.686、SCNS005=0.562 不等）。
+#   四川盆地分离干酪根（SCN009=下寒武、过熟 R0=2.0-3.5%、I 型），60 C，最高 60 MPa。
+#   SCN009 干酪根 Langmuir 拟合参数（原文 Table 3）：
+#     0-60 MPa 拟合： n0 = 0.428 mmol/g,  PL = 2.86 MPa   ← 本表采用
+#     0-30 MPa 拟合： n0 = 0.454 mmol/g,  PL = 3.21 MPa
+#     （另：SCN013 n0=0.686/PL=2.53；SCNS005 n0=0.562/PL=3.40，均 0-60 MPa 拟合）
 #
-# 本表为"绝对吸附"重建等温线（与 RASPA 输出的绝对吸附量直接可比）：
-#   q_abs(P) = n0 * P / (P + PL),  n0 = 0.428 mmol/g,  PL = 4.0 MPa（Langmuir 压力，假设值）
-#   ⚠ PL=4.0 MPa 是文献典型值假设，非原文直接数字——最终论文务必用 Li 2018 Figure
-#   的数字化数据替换本列，或引用该文 Table 的 PL 实测值。
+# 本表为 Langmuir 重建等温线：
+#   q(P) = n0 * P / (P + PL),  n0 = 0.428 mmol/g,  PL = 2.86 MPa（文献报道值，非假设）
+#   零覆盖亨利常数 K_H = n0/PL = 0.150 mmol/g/MPa（0-30 MPa 拟合对给出 0.141）。
 #
 # 硬锚点（独立来源，供核对量级，未混入本等温线）：
 #   - Rexer et al. 2014 (Energy & Fuels 28, 2886): Posidonia 干酪根 CH4 超额吸附
 #     65 C / 11.5 MPa = 0.36–0.70 mmol/g（n0 更高的另一类干酪根）。
 #   - Rexer et al. 2013 (Energy & Fuels 27, 3099): CH4 等量吸附热 Q_st = 19.2 ± 0.1 kJ/mol。
+#   - Zhang et al. 2012 (Org. Geochem. 47, 120-131): I/II/III 型干酪根 CH4 吸附，
+#     PL 随成熟度下降（5.15 MPa @Ro0.56 → 2.33 MPa @Ro>2.01），类型序 PL: I > II > III。
 #
 # 说明：
-#   - 本表是绝对吸附（absolute）。高压缩(CH4 超临界)时实验测的是超额吸附（excess），
-#     二者在 >10 MPa 会明显分叉，对比前需统一（详见 data/experimental/README.md）。
+#   - Li 2018 的 Table 3 为 Langmuir 超额(excess)拟合参数；亨利区(P→0)超额≈绝对，
+#     故 K_H 不受影响；但 >10 MPa 绝对/超额分叉（详见 data/experimental/README.md）。
 #   - 等量吸附热参考范围：含水页岩 12–15 kJ/mol，纯干酪根 ~19–20 kJ/mol。
 # =============================================================================
-Li2018_SCN009_kerogen,CH4,60,0.1,0.0104,,绝对吸附(重建 n0=0.428, PL=4.0)
-Li2018_SCN009_kerogen,CH4,60,1,0.0856,,绝对吸附(重建)
-Li2018_SCN009_kerogen,CH4,60,2,0.1427,,绝对吸附(重建)
-Li2018_SCN009_kerogen,CH4,60,5,0.2378,,绝对吸附(重建)
-Li2018_SCN009_kerogen,CH4,60,10,0.3057,,绝对吸附(重建)
-Li2018_SCN009_kerogen,CH4,60,15,0.3379,,绝对吸附(重建)
-Li2018_SCN009_kerogen,CH4,60,20,0.3567,,绝对吸附(重建)
-Li2018_SCN009_kerogen,CH4,60,30,0.3776,,绝对吸附(重建)
+Li2018_SCN009_kerogen,CH4,60,0.1,0.0145,,Langmuir重建 n0=0.428, PL=2.86(文献值)
+Li2018_SCN009_kerogen,CH4,60,1,0.1109,,Langmuir重建
+Li2018_SCN009_kerogen,CH4,60,2,0.1761,,Langmuir重建
+Li2018_SCN009_kerogen,CH4,60,5,0.2723,,Langmuir重建
+Li2018_SCN009_kerogen,CH4,60,10,0.3328,,Langmuir重建
+Li2018_SCN009_kerogen,CH4,60,15,0.3595,,Langmuir重建
+Li2018_SCN009_kerogen,CH4,60,20,0.3745,,Langmuir重建
+Li2018_SCN009_kerogen,CH4,60,30,0.3907,,Langmuir重建

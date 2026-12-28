@@ -1,4 +1,4 @@
-# Zero-shot machine-learned interatomic potentials quantify polarization in CO₂/CH₄ competitive adsorption on shale kerogen
+# A zero-shot machine-learned interatomic potential validates fixed-charge CO₂ adsorption energetics on shale kerogen
 
 **Rongwang Yin**¹, **Shaowei Zhang**²,*
 
@@ -6,20 +6,20 @@
 ² School of Computer Engineering, AnHui WenDa University of Information Engineering, HeFei 231201, P.R. China
 \* Corresponding author: Shaowei Zhang — swzhang189@163.com
 
-This repository accompanies the paper *"Zero-shot machine-learned interatomic potentials quantify polarization in CO₂/CH₄ competitive adsorption on shale kerogen"*. It contains the input structures, simulation workflows, analysis scripts, and the datasets generated and analyzed during the study.
+This repository accompanies the paper *"A zero-shot machine-learned interatomic potential validates fixed-charge CO₂ adsorption energetics on shale kerogen"*. It contains the input structures, simulation workflows, analysis scripts, and the datasets generated and analyzed during the study.
 
 ---
 
 ## Overview
 
-Competitive adsorption of CH₄ and CO₂ in shale kerogen governs both shale-gas production and geological CO₂ sequestration. Molecular simulation of this problem has long been limited by the fixed point charges of classical force fields, which omit the induced polarization and charge transfer that a CO₂ quadrupole experiences at the polar O/N functional groups of kerogen. Here we benchmark a **zero-shot machine-learned interatomic potential (MACE-MP-0)** against a **classical grand-canonical Monte Carlo (GCMC) baseline** (Dreiding + TraPPE in RASPA2) and against **experimental data** for CH₄ on type II kerogen at 333 K, and use the two arms' opposite deviations from experiment to isolate the dispersion and polarization contributions to CO₂/CH₄ selectivity.
+Competitive adsorption of CH₄ and CO₂ in shale kerogen governs both shale-gas production and geological CO₂ sequestration. Molecular simulation of this problem has long been limited by the fixed point charges of classical force fields, which omit the induced polarization and charge transfer that a CO₂ quadrupole experiences at the polar O/N functional groups of kerogen. Here we benchmark a **zero-shot machine-learned interatomic potential (MACE-MP-0)** against a **classical grand-canonical Monte Carlo (GCMC) baseline** (Dreiding + TraPPE in RASPA2) and against **experimental data** for CH₄ on type I kerogen at 333 K, and use the two arms' opposite deviations from experiment to isolate the dispersion error (CH₄) — while showing that the fixed-charge electrostatic description of CO₂ is consistent with the self-consistent MLIP (no overbinding).
 
 **Key findings**
 
-- At the corrected 1.2 g/cm³ framework density, the classical arm reproduces the experimental CH₄ Henry constant within ~6% (K_H = 0.114 vs 0.107 mmol·g⁻¹·MPa⁻¹) but underpredicts the saturation capacity (~62%; a type I vs II-C isotherm-shape mismatch), with a zero-coverage isosteric heat Q_st⁰ = 22.9 kJ/mol.
+- At the corrected 1.2 g/cm³ framework density, the classical arm underpredicts the experimental CH₄ Henry constant by ≈24% (K_H = 0.114 vs 0.150 mmol·g⁻¹·MPa⁻¹) and the saturation capacity by ≈62% (q_m = 0.163 vs 0.428 mmol/g), with a zero-coverage isosteric heat Q_st⁰ = 22.9 kJ/mol; a pristine type I-A control is non-porous, so the capacity shortfall reflects kerogen maturity/aromatization rather than a simple type mismatch.
 - The zero-shot MLIP arm reproduces Q_st⁰ = 15.2 kJ/mol at oxygen sites (inside the experimental 12–20 kJ/mol window) but lacks dispersion, so the two arms bracket the experimental CH₄ dispersion in opposite directions.
-- Extended to CO₂, the zero-shot MLIP binds up to 21.9 kJ/mol more strongly than CH₄ at polar O sites (deepest Q_st⁰ = 34.2 kJ/mol) and 5.8 kJ/mol above a charged classical CO₂ baseline (28.4 kJ/mol) — a site-selective polarization signature that a fixed-charge field cannot reproduce.
-- Compounded with the CH₄ isosteric heat, the fixed-charge field under-predicts CO₂/CH₄ selectivity by ~13.5 kJ/mol (≈130× at 333 K), above its mixture baseline S = 1.8–5.2.
+- Extended to CO₂, the zero-shot MLIP binds up to 25.7 kJ/mol more strongly than CH₄ at polar O sites (deepest Q_st⁰ = 34.2 kJ/mol, inside the 25–35 kJ/mol literature range). A like-for-like, site-resolved comparison shows the fixed point charges do *not* overbind CO₂: the deepest O-site Q_st⁰ is 30.2 kJ/mol classically versus 34.2 kJ/mol for the MLIP, and the two arms agree to ≈5 kJ/mol across 20 heteroatom sites.
+- The earlier 34 kJ/mol "point-charge overbinding" and 5.8 kJ/mol "polarization" are numerical artifacts of a 12.8 Å hard-cutoff Coulomb and a non-rigid adsorbate relaxation. Like-for-like (rigid all-atom OPLS-AA CH₄, site-resolved BFGS at the same 20 O/N/S sites), the sole systematic model gap is CH₄ dispersion: the classical field binds CH₄ ≈4–9 kJ/mol more strongly than the dispersion-less MLIP, and a reduced-scale MLIP binary GCMC confirms the resulting selectivity overestimation directionally (S = 7–18 vs the classical 1.8–5.2).
 
 ---
 
@@ -58,6 +58,8 @@ Competitive adsorption of CH₄ and CO₂ in shale kerogen governs both shale-ga
 │   ├── gcmc_mc.py                  # pure-Python GCMC (--pot lj | mace), with overlap check
 │   ├── widom_henry.py              # Widom insertion Henry constant (--pot lj | mace)
 │   ├── gas_hetero_binding.py       # BFGS site binding → Q_st (CO₂/CH₄ heteroatom scan)
+│   ├── classical_site_bfgs.py      # like-for-like classical site-resolved BFGS (CO₂, rigid + untruncated Coulomb → 30.2 vs 34.2, no overbinding)
+│   ├── classical_ch4_bfgs.py       # like-for-like all-atom CH₄ (OPLS-AA) site-resolved BFGS (dispersion gap ≈4–9 kJ/mol)
 │   ├── gas_binding.py              # single-molecule binding-energy helper
 │   ├── ch4_binding.py              # CH₄ site binding
 │   ├── ch4_benzene_benchmark.py    # benzene dispersion sanity benchmark
@@ -69,8 +71,9 @@ Competitive adsorption of CH₄ and CO₂ in shale kerogen governs both shale-ga
 │   ├── lj_CH4_T333.csv             # pure-Python LJ GCMC cross-check
 │   └── results/                    # site-resolved binding energies (CH₄ / CO₂) + assessment
 ├── analysis/                       # fitting, comparison, and publication figures
-│   ├── make_paper_figures.py       # Fig.1–3 (three-way CH₄ / CO₂ polarization / binary)
-│   ├── make_structure_figure.py    # Fig.4 (kerogen structure, 2 panels)
+│   ├── make_paper_figures.py       # Fig.3–5 (three-way CH₄ / CO₂ polarization / binary)
+│   ├── make_structure_figure.py    # Fig.1 (kerogen structure, 2 panels)
+│   ├── density_sensitivity.py      # Fig.2 (density sensitivity of classical CH₄ capacity)
 │   ├── three_way_compare.py        # MLIP vs classical vs experiment
 │   ├── isotherm.py                 # Langmuir / D-A isotherm fitting
 │   ├── isosteric_heat.py           # isosteric heat (Clausius–Clapeyron)
@@ -152,8 +155,9 @@ python analysis/three_way_compare.py \
   --classical classical_gcmc/classical_CH4_1.2.csv \
   --exp data/experimental/CH4_isotherm_reference.csv --plot
 
-python analysis/make_paper_figures.py     # Fig.1–3
-python analysis/make_structure_figure.py  # Fig.4
+python analysis/make_paper_figures.py     # Fig.3–5
+python analysis/make_structure_figure.py  # Fig.1
+python analysis/density_sensitivity.py    # Fig.2
 ```
 
 The sub-directory `README.md` files (`classical_gcmc/`, `mlip/`, `data/experimental/`) document the individual workflows in more detail.
@@ -164,13 +168,14 @@ The sub-directory `README.md` files (`classical_gcmc/`, `mlip/`, `data/experimen
 
 | Quantity | Classical (Dreiding+TraPPE) | MLIP (MACE-MP-0) | Experiment |
 |---|---|---|---|
-| CH₄ Henry constant K_H (mmol·g⁻¹·MPa⁻¹) | 0.114 | — | 0.107 (Li 2018) |
+| CH₄ Henry constant K_H (mmol·g⁻¹·MPa⁻¹) | 0.114 | — | 0.150 (Li 2018) |
 | CH₄ saturation capacity q_m (mmol/g) | 0.163 | — | 0.428 |
-| CH₄ zero-coverage Q_st⁰ (kJ/mol) | 22.9 | 15.2 (O-site) | 12–20 (Rexer 2014: 19.2) |
-| CO₂ deepest Q_st⁰ (kJ/mol) | 28.4 | 34.2 (O-site) | — |
-| CO₂ polarization enhancement (kJ/mol) | — | +5.8 vs classical | — |
-| CO₂/CH₄ selectivity correction (kJ/mol) | — | ~13.5 (≈130× at 333 K) | — |
-| Mixture selectivity S (fixed-charge baseline) | 1.8–5.2 (0.1–30 MPa) | — | 2–10 (typical) |
+| CH₄ zero-coverage Q_st⁰ (kJ/mol) | 22.9 | 15.2 (O-site) | 12–20 (Rexer 2013: 19.2) |
+| CO₂ deepest O-site Q_st⁰ (kJ/mol) | 30.2 | 34.2 | 25–35 |
+| CO₂ ensemble Q_st⁰ (kJ/mol) | 28.4 (Widom) | — | — |
+| CO₂ classical − MLIP, 20-site mean (kJ/mol) | −2.8 | — | — |
+| CH₄ like-for-like dispersion gap (kJ/mol) | ≈4–9 (site-mean) | — | — |
+| Mixture selectivity S (fixed-charge baseline) | 1.8–5.2 (0.1–30 MPa) | 7–18 (directional) | 2–10 (typical) |
 
 ---
 
@@ -182,7 +187,7 @@ The code in this repository is released under the [MIT License](LICENSE). The ke
 
 If you use this code or these data, please cite the associated paper:
 
-> Yin, R.; Zhang, S. Zero-shot machine-learned interatomic potentials quantify polarization in CO₂/CH₄ competitive adsorption on shale kerogen. *Fuel* (submitted).
+> Yin, R.; Zhang, S. A zero-shot machine-learned interatomic potential validates fixed-charge CO₂ adsorption energetics on shale kerogen. *ACS Omega* (submitted).
 
 ## Data availability
 

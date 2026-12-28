@@ -1,0 +1,67 @@
+Cell info:
+========================================================================
+number-of-unit-cells: 1 1 1
+unit-cell-vector-a:    32.851740000000     0.000000000000     0.000000000000
+unit-cell-vector-b:     0.000000000000    32.851740000000     0.000000000000
+unit-cell-vector-c:     0.000000000000     0.000000000000    32.851740000000
+
+cell-vector-a:    32.851740000000     0.000000000000     0.000000000000
+cell-vector-b:     0.000000000000    32.851740000000     0.000000000000
+cell-vector-c:     0.000000000000     0.000000000000    32.851740000000
+
+cell-lengths:    32.851740000000    32.851740000000    32.851740000000
+cell-angles:    90.000000000000    90.000000000000    90.000000000000
+
+
+Maximum changes for MC-moves:
+========================================================================
+Maximum-volume-change: 0.000500
+Maximum-Gibbs-volume-change: 0.001563
+Maximum-box-shape-change: 0.100000 0.100000 0.100000, 0.100000 0.100000 0.100000, 0.100000 0.100000 0.100000
+
+
+Acceptance targets for MC-moves:
+========================================================================
+Target-volume-change: 0.500000
+Target-box-shape-change: 0.500000
+Target-Gibbs-volume-change: 0.500000
+
+
+Components: 1 (Adsorbates 3, Cations 0)
+========================================================================
+Component 0 (methane)
+	Fractional-molecule-id component 0: -1
+	Lambda-factors component 0:  0.000000
+	Number-of-biasing-factors component 0: 21
+	Biasing-factors component 0:  0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+	Maximum-CF-Lambda-change component 0: 0.500000
+	Maximum-CBCF-Lambda-change component 0: 0.500000
+
+	Maximum-translation-change component 0: 0.671281,0.437804,0.625225
+	Maximum-translation-in-plane-change component 0: 0.000000,0.000000,0.000000
+	Maximum-rotation-change component 0: 1.656699 1.656699 1.656699
+
+Reactions: 0
+
+Component: 0     Adsorbate    3 molecules of methane
+------------------------------------------------------------------------
+Adsorbate-atom-position: 0 0     9.671771977795     6.803711333546    31.094851974055
+Adsorbate-atom-position: 1 0    18.253869840928    15.671294142364     3.803317091132
+Adsorbate-atom-position: 2 0    29.650303843799     4.525770210788    20.865238893049
+Adsorbate-atom-velocity: 0 0     2.820213969904     2.846619434332     6.543318846676
+Adsorbate-atom-velocity: 1 0    -4.900182979996     7.200779956088    -3.076983872686
+Adsorbate-atom-velocity: 2 0    -3.207662393566     9.484439473642    -2.012393721760
+Adsorbate-atom-force:    0 0 -1033.768673133507 -1575.696431477180 -1053.728645239648
+Adsorbate-atom-force:    1 0   742.415193070973 -1769.916768185794  -727.497629312351
+Adsorbate-atom-force:    2 0 -2308.314063027495 -1628.058164358065 -1738.846855180632
+Adsorbate-atom-charge:   0 0     0.000000000000
+Adsorbate-atom-charge:   1 0     0.000000000000
+Adsorbate-atom-charge:   2 0     0.000000000000
+Adsorbate-atom-scaling:  0 0     1.000000000000
+Adsorbate-atom-scaling:  1 0     1.000000000000
+Adsorbate-atom-scaling:  2 0     1.000000000000
+Adsorbate-atom-fixed:    0 0       0 0 0
+Adsorbate-atom-fixed:    1 0       0 0 0
+Adsorbate-atom-fixed:    2 0       0 0 0
+
+

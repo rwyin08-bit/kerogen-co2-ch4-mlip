@@ -83,14 +83,13 @@ def parse_average_loading(path):
     return last
 
 
-def stage_local_files():
-    """把 Frameworks/kerogen/ 里 RASPA 需要的 4 个文件铺到 CWD。
+def stage_local_files(src_dir="Frameworks/kerogen"):
+    """把 src_dir 里 RASPA 需要的 4 个文件铺到 CWD。
 
     RASPA2 查找顺序：先 CWD（./pseudo_atoms.def、./methane.def、./kerogen.cif …），
     找不到才回退 $RASPA_DIR/share/raspa/{forcefield,molecules,structures/cif}/。
     本项目力场/分子定义放在 Frameworks/kerogen/，故需复制到 CWD 让其命中。
     """
-    src_dir = "Frameworks/kerogen"
     for name in ["pseudo_atoms.def", "force_field_mixing_rules.def",
                  "methane.def", "kerogen.cif"]:
         src = os.path.join(src_dir, name)
@@ -108,18 +107,22 @@ def main():
     ap.add_argument("--pmax", type=float, default=30.0, help="最大压力 MPa")
     ap.add_argument("--npoints", type=int, default=8, help="压力点数")
     ap.add_argument("--monomers", type=int, default=8, help="框架内单体数（=建盒时的 --n）")
+    ap.add_argument("--mass", type=float, default=MONOMER_MASS_G_MOL,
+                    help="单分子质量 g/mol（默认 II-C 3469.6；I-A 3805.1）")
+    ap.add_argument("--framework-dir", default="Frameworks/kerogen",
+                    help="RASPA 框架目录（I-A 用 Frameworks/kerogen_IA）")
     ap.add_argument("--mpi", type=int, default=1, help="RASPA 用 mpirun -np N（>1 并行）")
     ap.add_argument("--out", default="classical_CH4.csv")
     args = ap.parse_args()
 
-    if not os.path.isfile("Frameworks/kerogen/kerogen.cif"):
-        print("[ERR] 缺 Frameworks/kerogen/kerogen.cif，请先运行 lammps_to_raspa_cif.py", file=sys.stderr)
+    if not os.path.isfile(os.path.join(args.framework_dir, "kerogen.cif")):
+        print(f"[ERR] 缺 {args.framework_dir}/kerogen.cif，请先运行 lammps_to_raspa_cif.py", file=sys.stderr)
         sys.exit(1)
 
     # RASPA 先查 CWD，把力场/分子/框架文件铺到 CWD 让其命中（否则回退 RASPA_DIR 会找不到）
-    stage_local_files()
+    stage_local_files(args.framework_dir)
 
-    mass_per_uc = args.monomers * MONOMER_MASS_G_MOL
+    mass_per_uc = args.monomers * args.mass
     pressures = [args.pmin + (args.pmax - args.pmin) * i / (args.npoints - 1)
                  for i in range(args.npoints)]
 

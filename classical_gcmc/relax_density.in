@@ -1,0 +1,35 @@
+# 干酪根框架压实到目标密度后的恒容 NVT 弛豫（广义版，供密度敏感性扫描）
+#   变量：infile = 仿射缩放后的 data；outfile = 弛豫输出 data
+#   用法：lmp -in relax_density.in -var infile X -var outfile Y
+#   协议与 relax_1.2.in 完全一致：能量最小化（消重叠/短键）→ 恒容 NVT 333 K 50 ps。
+#   力场：Dreiding LJ + 谐波键/角，无电荷（与 kerogen_relaxed 一致）。
+
+units           real
+atom_style      molecular
+boundary        p p p
+
+pair_style      lj/cut 14.0
+bond_style      harmonic
+angle_style     harmonic
+pair_modify     tail yes
+special_bonds   lj 0.0 0.0 1.0
+
+read_data       ${infile}
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+thermo          200
+thermo_style    custom step temp pe press vol density lx
+min_style        cg
+minimize         1.0e-6 1.0e-8 10000 100000
+
+reset_timestep  0
+
+velocity        all create 333.15 42 mom yes rot yes dist gaussian
+fix             fxn all nvt temp 333.15 333.15 100.0
+timestep        0.5
+run             100000
+
+unfix           fxn
+write_data      ${outfile}

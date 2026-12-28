@@ -24,6 +24,9 @@ def main():
     ap.add_argument("data", help="输入 LAMMPS data（kerogen_relaxed.data）")
     ap.add_argument("--density", type=float, default=1.2, help="目标密度 g/cm3")
     ap.add_argument("--out", default="kerogen_relaxed_1.2.data")
+    ap.add_argument("--mass", type=float, default=MONOMER_MASS_G_MOL,
+                    help="单分子质量 g/mol（默认 II-C 3469.6；I-A 3805.1）")
+    ap.add_argument("--n", type=int, default=NMONOMERS, help="单体数（默认 8）")
     args = ap.parse_args()
 
     with open(args.data) as f:
@@ -37,7 +40,7 @@ def main():
             xlo, xhi = float(p[0]), float(p[1])
             break
     L_old = xhi - xlo
-    mass_total_g = NMONOMERS * MONOMER_MASS_G_MOL
+    mass_total_g = args.n * args.mass
     # 密度 g/cm3 = m_g / (NA * V_cm3)
     V_old_cm3 = (L_old * 1e-8) ** 3
     rho_old = mass_total_g / (NA * V_old_cm3)

@@ -296,8 +296,9 @@ def run_widom(args):
     T = args.T
     beta = 1.0 / T                 # 能量用 K 单位时 beta=1/T；MACE 下面单独换算
 
-    # 框架质量（kg）
-    m_kg = args.monomers * MONOMER_MASS_G_MOL / (NA * 1000.0)
+    # 框架质量（kg）：默认 II-C 3469.6 g/mol；I-A 对照用 --mass 3805.1
+    mass_g_mol = args.mass if args.mass > 0 else MONOMER_MASS_G_MOL
+    m_kg = args.monomers * mass_g_mol / (NA * 1000.0)
 
     n = args.ninsert
     # LJ 模式：能量用 K 单位，exp(-U_K/T)
@@ -405,7 +406,9 @@ def main():
                     help="吸附气体（lj 仅支持 ch4；mace 支持 ch4/co2 全原子）")
     ap.add_argument("--model", default="medium",
                     help="MACE 模型名（--pot mace 时）；MACE-MP-0=medium，也可传 small/large")
-    ap.add_argument("--monomers", type=int, default=8, help="框架内 II-C 单体数")
+    ap.add_argument("--monomers", type=int, default=8, help="框架内单体数")
+    ap.add_argument("--mass", type=float, default=-1.0,
+                    help="单体分子量 g/mol（默认 -1 = II-C 3469.6；I-A 用 3805.1）")
     ap.add_argument("--T", type=float, default=333.15, help="温度 K")
     ap.add_argument("--ninsert", type=int, default=2000, help="插入次数")
     ap.add_argument("--rcut", type=float, default=12.8, help="LJ 截断 / MACE 局部裁剪半径 A")
