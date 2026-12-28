@@ -93,54 +93,36 @@ def fig1():
     has_mace = os.path.isfile(mace_path)
     P_m, q_m = load_isotherm(mace_path) if has_mace else (np.array([]), np.array([]))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
 
-    # (a) 等温线
-    ax1.plot(P_e, q_e, "ko-", mfc="none", ms=6, label="Experiment (Li 2018, SCN009)")
-    ax1.plot(P_r, q_r, "b^--", ms=6,
-             label="Classical GCMC (RASPA2, 1.2 g/cm$^3$)")
+    # (a) 等温线，对数纵轴直接展示 MLIP 坍塌（无需 inset 套图 / 文本框）
+    ax1.semilogy(P_e, q_e, "ko-", mfc="none", ms=6, label="Experiment (Li 2018, SCN009)")
+    ax1.semilogy(P_r, q_r, "b^--", ms=6, label="Classical GCMC (RASPA2)")
     if has_mace:
-        ax1.plot(P_m, q_m, "rs-", ms=5,
-                 label="MLIP GCMC (MACE-MP-0, trend only)")
+        ax1.semilogy(P_m, q_m, "rs-", ms=5, label="MLIP GCMC (MACE-MP-0)")
     ax1.set_xlabel("Pressure (MPa)")
     ax1.set_ylabel("Absolute CH$_4$ loading (mmol/g)")
-    ax1.legend(frameon=False)
+    ax1.legend(frameon=False, loc="lower right")
     ax1.set_xlim(0, 31)
-    ax1.set_ylim(0, 0.55)
-    if has_mace:
-        ax1.annotate("MLIP (MACE-MP-0) $Q_{st}^0$ = 15.2 kJ/mol\n"
-                     "(O-site, in exp. 12–20 window)\n"
-                     "isotherm: reduced-step GCMC, trend only",
-                     xy=(0.03, 0.97), xycoords="axes fraction",
-                     va="top", ha="left", fontsize=7.5,
-                     bbox=dict(boxstyle="round,pad=0.4", fc="lightyellow", ec="0.6"))
-    if has_mace and len(P_m) > 0:
-        axins = ax1.inset_axes([0.52, 0.10, 0.45, 0.40])
-        axins.semilogy(P_m, q_m, "rs-", ms=5, label="MLIP (MACE-MP-0)")
-        axins.semilogy(P_r, q_r, "b^--", ms=5, label="Classical")
-        axins.semilogy(P_e, q_e, "ko-", mfc="none", ms=5, label="Experiment")
-        axins.set_xlabel("P (MPa)", fontsize=8)
-        axins.set_ylabel("q (mmol/g, log)", fontsize=8)
-        axins.tick_params(labelsize=7)
-        axins.set_ylim(1e-4, 1)
-        axins.grid(alpha=0.3, which="both")
+    ax1.set_ylim(1e-4, 1)
+    ax1.grid(alpha=0.3, which="both", lw=0.5)
     panel_label(ax1, "a")
 
     # (b) Q_st 柱
     ax2.axhspan(12.0, 20.0, color="0.90", zorder=0)
-    ax2.text(0.5, 12.4, "experimental window 12–20 kJ/mol", fontsize=8,
+    ax2.text(0.02, 12.3, "experimental window (12–20)", fontsize=8,
              ha="left", va="bottom", color="0.35")
-    labels = ["MLIP\n(MACE-MP-0,\nO-site)", "Classical\n(Dreiding+\nTraPPE)"]
+    labels = ["MLIP (O-site)", "Classical"]
     vals = [15.2, 22.9]
-    errs = [0.0, 0.0]
-    colors = ["tab:red", "tab:blue"]
-    for i, (l, v, e, c) in enumerate(zip(labels, vals, errs, colors)):
-        ax2.bar(i, v, yerr=e, color=c, alpha=0.85, width=0.6, capsize=6, label=l)
+    colors = ["#d62728", "#1f77b4"]
+    for i, (v, c) in enumerate(zip(vals, colors)):
+        ax2.bar(i, v, color=c, alpha=0.85, width=0.6)
     ax2.axhline(19.2, color="0.4", ls=":", lw=1)
-    ax2.text(1.35, 19.4, "Rexer 2013 (19.2)", fontsize=7, color="0.3")
-    ax2.set_xticks(range(2)); ax2.set_xticklabels(labels, fontsize=8)
+    ax2.text(0.52, 19.6, "Rexer 2013 (19.2)", fontsize=7, color="0.3", ha="left")
+    ax2.set_xticks([0, 1])
+    ax2.set_xticklabels(labels, fontsize=9)
     ax2.set_ylabel("$Q_{st}^0$ (kJ/mol)")
-    ax2.set_ylim(0, 24)
+    ax2.set_ylim(0, 25)
     ax2.grid(axis="y", alpha=0.3)
     panel_label(ax2, "b")
 
@@ -221,8 +203,8 @@ def fig3():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.5, 4.0))
 
-    ax1.plot(P, qCO2, "o-", color="tab:red", label="CO$_2$")
-    ax1.plot(P, qCH4, "s-", color="tab:blue", label="CH$_4$")
+    ax1.plot(P, qCO2, "o-", color="#d62728", label="CO$_2$")
+    ax1.plot(P, qCH4, "s-", color="#1f77b4", label="CH$_4$")
     ax1.set_xlabel("Pressure (MPa)")
     ax1.set_ylabel("Loading (mmol/g)")
     ax1.legend(frameon=False)

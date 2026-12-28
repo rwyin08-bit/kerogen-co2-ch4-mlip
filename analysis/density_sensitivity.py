@@ -105,13 +105,13 @@ def main():
 
     # a-priori 密度 1.2 竖线
     ax.axvline(1.2, color="black", ls="--", lw=0.9, alpha=0.55)
-    ax.text(1.2, ax.get_ylim()[1] * 0.97, "a-priori 1.2 g/cm³",
-            rotation=90, va="top", ha="right", fontsize=8, color="black")
+    ax.text(1.2, ax.get_ylim()[1] * 0.99, "a-priori 1.2 g/cm³",
+            ha="center", va="bottom", fontsize=8, color="black")
     # 越过实验值的密度（若有）
     if not np.isnan(rho_c):
         ax.axvline(rho_c, color="#d62728", ls=":", lw=0.9, alpha=0.7)
-        ax.text(rho_c, ax.get_ylim()[0] + 0.03, f"{rho_c:.2f}",
-                rotation=90, va="bottom", ha="left", fontsize=8, color="#d62728")
+        ax.text(rho_c, ax.get_ylim()[1] * 0.87, f"{rho_c:.2f}",
+                ha="center", va="top", fontsize=9, color="#d62728")
 
     ax.set_xlabel("kerogen bulk density (g/cm³)")
     ax.set_ylabel("CH₄ capacity (mmol/g)")
