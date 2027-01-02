@@ -58,8 +58,8 @@ Competitive adsorption of CH₄ and CO₂ in shale kerogen governs both shale-ga
 │   ├── gcmc_mc.py                  # pure-Python GCMC (--pot lj | mace), with overlap check
 │   ├── widom_henry.py              # Widom insertion Henry constant (--pot lj | mace)
 │   ├── gas_hetero_binding.py       # BFGS site binding → Q_st (CO₂/CH₄ heteroatom scan)
-│   ├── classical_site_bfgs.py      # like-for-like classical site-resolved BFGS (CO₂, rigid + untruncated Coulomb → 30.2 vs 34.2, no overbinding)
-│   ├── classical_ch4_bfgs.py       # like-for-like all-atom CH₄ (OPLS-AA) site-resolved BFGS (dispersion gap ≈4–9 kJ/mol)
+│   ├── classical_co2_rigid_fullcoul.py  # rigid CO₂ + untruncated Coulomb site binding (results in mlip/results/)
+│   ├── classical_ch4_rigid.py       # rigid all-atom OPLS-AA CH₄ site binding (results in mlip/results/)
 │   ├── gas_binding.py              # single-molecule binding-energy helper
 │   ├── ch4_binding.py              # CH₄ site binding
 │   ├── ch4_benzene_benchmark.py    # benzene dispersion sanity benchmark
@@ -171,11 +171,11 @@ The sub-directory `README.md` files (`classical_gcmc/`, `mlip/`, `data/experimen
 | CH₄ Henry constant K_H (mmol·g⁻¹·MPa⁻¹) | 0.114 | — | 0.150 (Li 2018) |
 | CH₄ saturation capacity q_m (mmol/g) | 0.163 | — | 0.428 |
 | CH₄ zero-coverage Q_st⁰ (kJ/mol) | 22.9 | 15.2 (O-site) | 12–20 (Rexer 2013: 19.2) |
-| CO₂ deepest O-site Q_st⁰ (kJ/mol) | 30.2 | 34.2 | 25–35 |
+| CO₂ deepest O-site Q_st⁰ (kJ/mol) | 30.2 | 35.1 | 25–35 |
 | CO₂ ensemble Q_st⁰ (kJ/mol) | 28.4 (Widom) | — | — |
-| CO₂ classical − MLIP, 20-site mean (kJ/mol) | −2.8 | — | — |
-| CH₄ like-for-like dispersion gap (kJ/mol) | ≈4–9 (site-mean) | — | — |
-| Mixture selectivity S (fixed-charge baseline) | 1.8–5.2 (0.1–30 MPa) | 7–18 (directional) | 2–10 (typical) |
+| CO₂ classical − MLIP, 15-site mean (kJ/mol) | +1.7 | — | — |
+| CH₄ like-for-like dispersion gap (kJ/mol) | ≈2–8 (site-mean) | — | — |
+| Mixture selectivity S (fixed-charge baseline) | 1.8–5.2 (0.1–30 MPa) | — | 2–10 (typical) |
 
 ---
 
@@ -187,7 +187,7 @@ The code in this repository is released under the [MIT License](LICENSE). The ke
 
 If you use this code or these data, please cite the associated paper:
 
-> Yin, R.; Zhang, S. Functional-group-dependent disagreement between fixed-charge and zero-shot machine-learned potentials for CO₂ adsorption on shale kerogen. *ACS Omega* (submitted).
+> Yin, R.; Zhang, S. Functional-group-dependent disagreement between fixed-charge and zero-shot machine-learned potentials for CO₂ adsorption on shale kerogen. *Geoenergy Science and Engineering* (submitted).
 
 ## Data availability
 

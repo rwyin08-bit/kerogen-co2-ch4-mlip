@@ -29,3 +29,13 @@ classical_gcmc/widom_run/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# 内部审稿/改稿笔记（含未披露试算与内部流程，不进公开仓库）
+analysis/FINAL_SUMMARY.md
+analysis/reanalysis_results.md
+analysis/revision_*.md
+analysis/innovation_*.md
+analysis/validation_findings.md
+analysis/abstract_v2.md
+analysis/_*.py
+analysis/_*.npy
