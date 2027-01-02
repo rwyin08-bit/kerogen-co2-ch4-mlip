@@ -1,25 +1,25 @@
-# A zero-shot machine-learned interatomic potential validates fixed-charge CO₂ adsorption energetics on shale kerogen
+# Functional-group-dependent disagreement between fixed-charge and zero-shot machine-learned potentials for CO₂ adsorption on shale kerogen
 
 **Rongwang Yin**¹, **Shaowei Zhang**²,*
 
 ¹ Basic Experiment and Training Center, Hefei University, Hefei 230601, P.R. China
-² School of Computer Engineering, AnHui WenDa University of Information Engineering, HeFei 231201, P.R. China
+² School of Computer Engineering, Anhui WenDa University of Information Engineering, Hefei 231201, P.R. China
 \* Corresponding author: Shaowei Zhang — swzhang189@163.com
 
-This repository accompanies the paper *"A zero-shot machine-learned interatomic potential validates fixed-charge CO₂ adsorption energetics on shale kerogen"*. It contains the input structures, simulation workflows, analysis scripts, and the datasets generated and analyzed during the study.
+This repository accompanies the paper *"Functional-group-dependent disagreement between fixed-charge and zero-shot machine-learned potentials for CO₂ adsorption on shale kerogen"*. It contains the input structures, simulation workflows, analysis scripts, and the datasets generated and analyzed during the study.
 
 ---
 
 ## Overview
 
-Competitive adsorption of CH₄ and CO₂ in shale kerogen governs both shale-gas production and geological CO₂ sequestration. Molecular simulation of this problem has long been limited by the fixed point charges of classical force fields, which omit the induced polarization and charge transfer that a CO₂ quadrupole experiences at the polar O/N functional groups of kerogen. Here we benchmark a **zero-shot machine-learned interatomic potential (MACE-MP-0)** against a **classical grand-canonical Monte Carlo (GCMC) baseline** (Dreiding + TraPPE in RASPA2) and against **experimental data** for CH₄ on type I kerogen at 333 K, and use the two arms' opposite deviations from experiment to isolate the dispersion error (CH₄) — while showing that the fixed-charge electrostatic description of CO₂ is consistent with the self-consistent MLIP (no overbinding).
+Competitive adsorption of CH₄ and CO₂ in shale kerogen governs both shale-gas production and geological CO₂ sequestration. Molecular simulation of this problem has long been limited by the fixed point charges of classical force fields, which omit the induced polarization and charge transfer that a CO₂ quadrupole experiences at the polar O/N functional groups of kerogen. Here we compare a **zero-shot machine-learned interatomic potential (MACE-MP-0)** against a **classical grand-canonical Monte Carlo (GCMC) baseline** (Dreiding + TraPPE in RASPA2) under a matched multi-orientation protocol, and show that the two descriptions of CO₂ adsorption on kerogen disagree in a functional-group-dependent way.
 
 **Key findings**
 
-- At the corrected 1.2 g/cm³ framework density, the classical arm underpredicts the experimental CH₄ Henry constant by ≈24% (K_H = 0.114 vs 0.150 mmol·g⁻¹·MPa⁻¹) and the saturation capacity by ≈62% (q_m = 0.163 vs 0.428 mmol/g), with a zero-coverage isosteric heat Q_st⁰ = 22.9 kJ/mol; a pristine type I-A control is non-porous, so the capacity shortfall reflects kerogen maturity/aromatization rather than a simple type mismatch.
-- The zero-shot MLIP arm reproduces Q_st⁰ = 15.2 kJ/mol at oxygen sites (inside the experimental 12–20 kJ/mol window) but lacks dispersion, so the two arms bracket the experimental CH₄ dispersion in opposite directions.
-- Extended to CO₂, the zero-shot MLIP binds up to 25.7 kJ/mol more strongly than CH₄ at polar O sites (deepest Q_st⁰ = 34.2 kJ/mol, inside the 25–35 kJ/mol literature range). A like-for-like, site-resolved comparison shows the fixed point charges do *not* overbind CO₂: the deepest O-site Q_st⁰ is 30.2 kJ/mol classically versus 34.2 kJ/mol for the MLIP, and the two arms agree to ≈5 kJ/mol across 20 heteroatom sites.
-- The earlier 34 kJ/mol "point-charge overbinding" and 5.8 kJ/mol "polarization" are numerical artifacts of a 12.8 Å hard-cutoff Coulomb and a non-rigid adsorbate relaxation. Like-for-like (rigid all-atom OPLS-AA CH₄, site-resolved BFGS at the same 20 O/N/S sites), the sole systematic model gap is CH₄ dispersion: the classical field binds CH₄ ≈4–9 kJ/mol more strongly than the dispersion-less MLIP, and a reduced-scale MLIP binary GCMC confirms the resulting selectivity overestimation directionally (S = 7–18 vs the classical 1.8–5.2).
+- Three numerical artifacts (asymmetric orientation sampling, a 12.8 Å hard-cutoff Coulomb, and non-rigid adsorbate relaxation) distort fixed-charge/MLIP comparisons; correcting them removes a spurious site-8 preference reversal and spurious point-charge overbinding.
+- The residual disagreement is functional-group-dependent: at O sites the two models agree on geometry (CO₂ stays 2.8–3.0 Å from the oxygen) and differ by ≈6 kJ/mol in binding energy, while at N sites the classical CO₂ drifts 4.3–7.6 Å away but the MLIP retains it at 2.8–4.3 Å.
+- The MLIP’s systematic gap is CH₄ dispersion: a like-for-like (rigid all-atom OPLS-AA CH₄) comparison gives a ≈2–8 kJ/mol gap that a dispersion-corrected potential must supply.
+- The detailed CH₄ experimental isotherm benchmark is reported in the Supporting Information.
 
 ---
 
@@ -187,7 +187,7 @@ The code in this repository is released under the [MIT License](LICENSE). The ke
 
 If you use this code or these data, please cite the associated paper:
 
-> Yin, R.; Zhang, S. A zero-shot machine-learned interatomic potential validates fixed-charge CO₂ adsorption energetics on shale kerogen. *ACS Omega* (submitted).
+> Yin, R.; Zhang, S. Functional-group-dependent disagreement between fixed-charge and zero-shot machine-learned potentials for CO₂ adsorption on shale kerogen. *ACS Omega* (submitted).
 
 ## Data availability
 

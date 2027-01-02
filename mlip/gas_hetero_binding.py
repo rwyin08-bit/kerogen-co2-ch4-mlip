@@ -210,6 +210,7 @@ def relax_one(host_pos, cell, n_host, symbols, gas_aa, gas_sym, center, rng, cal
     from ase.optimize import BFGS
     from ase.constraints import FixAtoms
 
+    best = None
     for _ in range(nrot):
         R = random_rotation_matrix(rng)
         gas_pos = gas_aa @ R.T + center
@@ -228,8 +229,9 @@ def relax_one(host_pos, cell, n_host, symbols, gas_aa, gas_sym, center, rng, cal
         except Exception:
             continue
         dU_eV = full.get_potential_energy() - E_host - E_gas
-        return dU_eV * 96.485
-    return None
+        if best is None or dU_eV < best:
+            best = dU_eV
+    return None if best is None else best * 96.485
 
 
 def relax_one_rigid(host_pos, cell, n_host, symbols, gas_aa, gas_sym, center, rng, calc,
@@ -246,6 +248,7 @@ def relax_one_rigid(host_pos, cell, n_host, symbols, gas_aa, gas_sym, center, rn
 
     ng = len(gas_sym)
     pairs = [(i, j) for i in range(ng) for j in range(i + 1, ng)]
+    best = None
     for _ in range(nrot):
         R = random_rotation_matrix(rng)
         gas_pos = gas_aa @ R.T + center
@@ -268,8 +271,9 @@ def relax_one_rigid(host_pos, cell, n_host, symbols, gas_aa, gas_sym, center, rn
         except Exception:
             continue
         dU_eV = full.get_potential_energy() - E_host - E_gas
-        return dU_eV * 96.485
-    return None
+        if best is None or dU_eV < best:
+            best = dU_eV
+    return None if best is None else best * 96.485
 
 
 if __name__ == "__main__":
